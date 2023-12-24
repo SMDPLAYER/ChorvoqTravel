@@ -10,6 +10,8 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
 import dagger.hilt.android.AndroidEntryPoint
 import uz.smd.marketplatform.R
+import uz.smd.marketplatform.ui.main.DetailFragment
+import uz.smd.marketplatform.ui.main.DetailItem
 import java.util.concurrent.Executors
 
 /**
@@ -38,11 +40,12 @@ val listCatalog3= arrayListOf<Catalogs>(
     Catalogs( "O'zmetkombinat", R.drawable.img_san_uzmetcombinat,"Tabiiy obyektlar"),
 )
 val listCatalog4= arrayListOf<Catalogs>(
-    Catalogs( "Piramida (Chorvoq)", R.drawable.img_san_piramida,"Tabiiy obyektlar"),
-    Catalogs( "Piramida (Chorvoq)", R.drawable.img_san_piramida,"Tabiiy obyektlar"),
-    Catalogs( "Piramida (Chorvoq)", R.drawable.img_san_piramida,"Tabiiy obyektlar"),
-    Catalogs( "Piramida (Chorvoq)", R.drawable.img_san_piramida,"Tabiiy obyektlar"),
-    Catalogs( "Piramida (Chorvoq)", R.drawable.img_san_piramida,"Tabiiy obyektlar"),
+    Catalogs( "Toshkent - Humson sanatoriyas", R.drawable.img_marshrut_5,"Tabiiy obyektlar"),
+    Catalogs( "Xo'jakent - Chimyon", R.drawable.img_marshrut_1,"Tabiiy obyektlar"),
+    Catalogs( "Toshkent - Urungach ko'li", R.drawable.img_marshrut_2,"Tabiiy obyektlar"),
+    Catalogs( "G'azalkent - Nanay sharsharasi", R.drawable.img_marshrut_3,"Tabiiy obyektlar"),
+    Catalogs( "Toshkent - Ugom-Chotqol milliy parki", R.drawable.img_marshrut_4,"Tabiiy obyektlar"),
+
 )
 @AndroidEntryPoint
 class CatalogsFragment : Fragment(R.layout.fragment_category) {
@@ -58,6 +61,22 @@ val adapterUser=CatalogsAdapter()
     @SuppressLint("FragmentLiveDataObserve")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        adapterUser.setListenerGetPos {
+            val newItem=  DetailItem(
+                name = getString(R.string.text_humson_title),
+                location = getString(R.string.text_humson_location),
+                locationLat = getString(R.string.text_humson_lat),
+                locationLon = getString(R.string.text_humson_lon),
+                phone = getString(R.string.text_humson_phone) ,
+                detail = getString(R.string.text_humson_detail),
+                img = R.drawable.img_san_buloq_humson
+            )
+            parentFragmentManager.beginTransaction().replace(R.id.mainContainer, DetailFragment().apply {
+                    currentItem = newItem
+
+            }).addToBackStack(null)
+                .commit()
+        }
         view.findViewById<RecyclerView>(R.id.listPrograms).adapter=adapterUser
 
 
@@ -69,11 +88,12 @@ val adapterUser=CatalogsAdapter()
     fun listUserData(): List<CatalogsList> {
 
         val listCatalogs = ArrayList<CatalogsList>()
+        listCatalogs.add(CatalogsList(listCatalog4,"Ekoturistik Marshrutlar "))
         listCatalogs.add(CatalogsList(listCatalog,"Tabiiy obyektlar"))
         listCatalogs.add(CatalogsList(listCatalog1,"Dam olish maskanlari"))
         listCatalogs.add(CatalogsList(listCatalog2,"Ovqatlanish maskanlari"))
         listCatalogs.add(CatalogsList(listCatalog3,"Tabiatni muhofaza qilinadigan hududlar"))
-        listCatalogs.add(CatalogsList(listCatalog4,"Deluxe villa Tashkent"))
+
 //        for (i in 0..6){
 //            val listUseAreas = ArrayList<Catalogs>()
 //            listUseAreas.add(Catalogs( "Tabiiy obyektlar", R.drawable.img_book,"Tabiiy obyektlar"))

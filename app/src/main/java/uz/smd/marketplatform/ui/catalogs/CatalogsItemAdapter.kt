@@ -48,7 +48,7 @@ class CatalogsItemAdapter : RecyclerView.Adapter<CatalogsItemAdapter.ViewHolder>
     Glide.with(this).load(d.image).placeholder(R.drawable.progress_animation).into(imagePopular)
 //            title.setText(d.title)
 //            imagePopular.setImageResource(d.image)
-//            viewUseAreas.setOnClickListener { listener?.invoke(d) }
+            rootView.setOnClickListener { listener?.invoke(d) }
         }
 
 

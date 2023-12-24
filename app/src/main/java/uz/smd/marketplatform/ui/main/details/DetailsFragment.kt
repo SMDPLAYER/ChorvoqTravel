@@ -5,7 +5,6 @@ import android.view.View
 import android.widget.FrameLayout
 import androidx.core.view.isGone
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import by.kirich1409.viewbindingdelegate.viewBinding
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import uz.smd.marketplatform.utils.animateByHeight
@@ -72,12 +71,12 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
 
     fun handleClick() {
         binding.apply {
-            viewBottom.btnDeclined.setOnClickListener { findNavController().popBackStack() }
+            viewBottom.btnDeclined.setOnClickListener { activity?.onBackPressedDispatcher?.onBackPressed() }
             viewBottom.btnAccepted.setOnClickListener {
                 MainActivity.isAccepted.value=true
                 isAccepted(true)
             }
-            btnBack.setOnClickListener {findNavController().popBackStack() }
+            btnBack.setOnClickListener { activity?.onBackPressedDispatcher?.onBackPressed() }
             viewBottomAccepted.miniPlayerFragment.btnMenu.setOnClickListener {
                 bottomSheetBehavior.state=BottomSheetBehavior.STATE_EXPANDED
             }

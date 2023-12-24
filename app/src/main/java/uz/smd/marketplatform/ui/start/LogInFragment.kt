@@ -31,13 +31,13 @@ class LogInFragment : Fragment(R.layout.fragment_log_in) {
             requireActivity().finish()
         }
         viewBinding.btnLogin.setOnClickListener {
-//            if(viewBinding.etPassword.text.toString()=="12345"){
+            if(viewBinding.etPassword.text.toString()=="12345"){
                 isLogged = true
             startActivity(Intent(requireContext(), MainActivity::class.java))
             requireActivity().finish()
-//            }else{
-//                Toast.makeText(requireContext(), "Incorrect Password", Toast.LENGTH_SHORT).show()
-//            }
+            }else{
+                Toast.makeText(requireContext(), "Incorrect Password", Toast.LENGTH_SHORT).show()
+            }
 //            parentFragmentManager.beginTransaction()
 //                .setCustomAnimations(R.anim.enter, R.anim.exit,R.anim.pop_enter, R.anim.pop_exit)
 //                .replace(R.id.mainContainer,MainFragment()).commit()

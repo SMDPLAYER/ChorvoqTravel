@@ -60,11 +60,11 @@ class CatalogsAdapter : RecyclerView.Adapter<CatalogsAdapter.ViewHolder>() {
     val adapter=CatalogsItemAdapter()
     ks.adapter=adapter
     adapter.setTasksDay(d.list)
+    adapter.setListenerGetPos { listener?.invoke(d)  }
 //            title.setText(d.title)
 //            location.setText(d.location)
 //            desc.setText(d.desc)
 //            name.setText(d.name)
-//            viewUseAreas.setOnClickListener { listener?.invoke(d) }
         }
 
         fun holoFragment(){

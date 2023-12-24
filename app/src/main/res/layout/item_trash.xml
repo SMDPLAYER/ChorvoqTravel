@@ -7,6 +7,7 @@
     android:layout_marginHorizontal="15dp"
     android:layout_marginVertical="5dp"
     app:cardCornerRadius="8dp"
+    app:cardBackgroundColor="@color/white"
     app:cardElevation="10dp">
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -101,6 +102,7 @@
             style="@style/TextAppearance.MaterialComponents.Subtitle2"
             android:layout_width="wrap_content"
             android:layout_marginTop="20dp"
+            android:textColor="@color/black"
             android:layout_height="wrap_content"
             android:text="Taxminiy xarajat:\n 190 000 so'm"
             app:layout_constraintStart_toStartOf="@+id/linearLayout"
