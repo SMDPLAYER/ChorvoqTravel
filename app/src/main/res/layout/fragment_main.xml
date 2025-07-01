@@ -62,6 +62,34 @@
             android:text="Siz uchun maxsus"
             android:textColor="#000"
             app:layout_constraintEnd_toStartOf="@id/btn_filter" />
+        <LinearLayout
+            android:id="@+id/btnScanner"
+            android:layout_margin="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:background="@drawable/banner_background"
+            android:gravity="center_vertical"
+            android:elevation="4dp">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/ic_qr_code"
+                android:layout_marginEnd="12dp" />
+
+            <TextView
+                android:id="@+id/banner_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Qr code skanerlang va yutuqlarni oling"
+                android:textSize="14sp"
+                android:textColor="@android:color/white"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/listPrograms"
             android:layout_width="match_parent"
